@@ -34,3 +34,49 @@ cd stock-volatility-prediction
 python -m venv venv
 source venv/bin/activate  # Windows: venv\Scripts\activate
 pip install -r requirements.txt
+```
+
+### Обучение
+```bash
+python -m src.train --ticker AAPL
+# или для нескольких тикеров:
+python -m src.train --tickers AAPL MSFT TSLA
+```
+### Оценка
+```bash
+python -m src.evaluate --tickers AAPL MSFT TSLA
+```
+
+### Предсказание
+```bash
+python -m src.predict --ticker AAPL
+python -m src.predict --ticker MSFT
+python -m src.predict --ticker TSLA
+```
+
+### Демо (Streamlit)
+```bash
+streamlit run app/app.py
+```
+
+### Docker
+```bash
+docker build -t volatility-predictor .
+docker run -p 8501:8501 volatility-predictor
+```
+
+### Тесты
+```bash
+pytest tests/ -v
+```
+
+## Выводы
+    Волатильность кластеризуется: текущая волатильность - сильнейший предиктор.
+
+    LightGBM достигает ROC-AUC 0.745, значительно лучше случайного уровня и простых бенчмарков.
+
+    Предсказание направления цены не дало результата (ROC-AUC ~0.50) - подтверждение гипотезы эффективного рынка.
+
+## Автор
+Студент МИРЭА, ИИТ, 4 курс.
+GitHub: EfimLipin

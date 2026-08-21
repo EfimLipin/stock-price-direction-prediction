@@ -120,7 +120,7 @@ pandas==2.3.3
 pandocfilters==1.5.1
 parso==0.8.7
 peewee==4.3.0
-pillow==11.1.0
+pillow
 pip==26.1.2
 platformdirs==4.11.0
 pluggy==1.6.0
