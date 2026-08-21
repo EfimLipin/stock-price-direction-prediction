@@ -21,6 +21,9 @@ def create_features(df: pd.DataFrame, horizon: int = 5) -> pd.DataFrame:
     """
     X = df.copy()
 
+    if 'Date' in X.columns:
+        X = X.sort_values('Date').reset_index(drop=True)
+
     # Базовая доходность
     X["Return"] = X["Close"].pct_change()
 

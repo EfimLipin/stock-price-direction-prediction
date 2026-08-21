@@ -39,4 +39,6 @@ def load_multiple_tickers(tickers: List[str], raw_path: str = "data/raw") -> pd.
         df = load_single_ticker(ticker, raw_path)
         df["Ticker"] = ticker
         frames.append(df)
-    return pd.concat(frames, ignore_index=True)
+    combined = pd.concat(frames, ignore_index=True)
+    combined = combined.sort_values("Date").reset_index(drop=True)
+    return combined
